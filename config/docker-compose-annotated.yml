@@ -1,0 +1,30 @@
+# Wazuh Single-Node Docker Compose
+# Source: https://github.com/wazuh/wazuh-docker (v4.7.2)
+# This is an annotated reference — use the official repo for the full file.
+#
+# RAM optimization additions for low-resource VPS:
+
+services:
+  wazuh.manager:
+    image: wazuh/wazuh-manager:4.7.2
+    # ... (see official repo for full config)
+    deploy:
+      resources:
+        limits:
+          memory: 512m   # Limit manager to 512MB
+
+  wazuh.indexer:
+    image: wazuh/wazuh-indexer:4.7.2
+    environment:
+      - OPENSEARCH_JAVA_OPTS=-Xms512m -Xmx512m   # JVM heap: 512MB
+    deploy:
+      resources:
+        limits:
+          memory: 1g     # Limit indexer to 1GB
+
+  wazuh.dashboard:
+    image: wazuh/wazuh-dashboard:4.7.2
+    deploy:
+      resources:
+        limits:
+          memory: 256m   # Limit dashboard to 256MB
